@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
 using UnityEditor.SceneManagement;
+using UnityEngine.UI;
 using UnityEngine;
 
 namespace Jain
@@ -36,6 +37,7 @@ namespace Jain
         public GameObject bossTimeLine;
         public GameObject mainCamera;
         public GameObject bossName;
+        public Text bossTitle;
 
         //¸ðµç ¸÷À» ¸®½ºÆ®È­
         public List<GameObject> enemyList = new List<GameObject>();
@@ -109,6 +111,11 @@ namespace Jain
                     yield return new WaitForSeconds(delayTime);
                     yield return new WaitForSeconds(0.7f);
                     bossName.SetActive(true);
+                    if (stage / 3 == 1) bossTitle.text = "Ã¶Ç÷ÀÇ ÆÐ¿Õ \"¿ÀÅ©¿Õ\"";
+                    else if (stage / 3 == 2) bossTitle.text = "±¾ÁÖ¸° ´Á´ë \"Áü½Â¿Õ\"";
+                    else if (stage / 3 == 3) bossTitle.text = "¸ÁÀÚµéÀÇ ¿Õ \"»ç·É¿Õ\"";
+                    else if (stage / 3 == 4) bossTitle.text = "¸¶¼®ÀÇ ¼öÈ£ÀÚ \"°ñ·½¿Õ\"";
+                    else if (stage / 3 == 5) bossTitle.text = "¸¶°èÀÇ ÁÖÀÎ \"¸¶¿Õ\"";
                     yield return new WaitForSeconds(2.8f); //3.5f
                     bossTimeLine.SetActive(false);
                     bossName.SetActive(false);

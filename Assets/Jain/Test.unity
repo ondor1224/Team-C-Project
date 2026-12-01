@@ -3293,7 +3293,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   delayTime: 1.5
   enemyCount: 10
-  stage: 3
+  stage: 1
   stageTime: 0
   bossCheck: 0
   money: 0
@@ -3307,6 +3307,7 @@ MonoBehaviour:
   bossTimeLine: {fileID: 1589261209}
   mainCamera: {fileID: 1358142963}
   bossName: {fileID: 712123718}
+  bossTitle: {fileID: 712123720}
   enemyList: []
 --- !u!1 &1589261209
 GameObject:
