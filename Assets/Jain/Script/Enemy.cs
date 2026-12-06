@@ -51,7 +51,6 @@ namespace Jain
                     anim.SetBool("Run", moveVec != Vector3.zero);
                 }
             }
-            
         }
 
         private void OnTriggerEnter(Collider other)
@@ -68,6 +67,7 @@ namespace Jain
                 Debug.Log("플레이어의 범위 안에 들어왔음");
                 CancelInvoke("Move");
                 radiusCheck = true;
+                anim.SetBool("Walk", false);
                 anim.SetBool("Run", false);
             }
         }

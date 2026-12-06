@@ -99,7 +99,7 @@ namespace Jain
                     GameObject bossMob = boss[i - 1];
                     Enemy bossEnemy = bossMob.GetComponent<Enemy>();
                     bossTimeLine.SetActive(true);
-                    Instantiate(bossMob, enemyTower.transform.position + new Vector3(2.6f, 0f, 0f), bossMob.transform.rotation);
+                    Instantiate(bossMob, enemyTower.transform.position + new Vector3(2.6f, 2f, 0f), bossMob.transform.rotation);
                     bossEnemy.BossCancell();
                     yield return new WaitForSeconds(delayTime);
                     yield return new WaitForSeconds(0.7f);
