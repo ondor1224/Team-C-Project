@@ -70,14 +70,7 @@ namespace Jain
                     }
                     else
                     {
-                        if (stage % 3 == 1)
-                        {
-                            money += 100;
-                        }
-                        else
-                        {
-                            money += 10;
-                        }
+                        money += 10;
                     }
                 }
                 else

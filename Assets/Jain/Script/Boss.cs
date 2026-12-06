@@ -31,6 +31,7 @@ namespace Jain
             GameManager gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
 
             gameManager.bossCheck = 0;
+            gameManager.money += 100;
             gameManager.stageTime = 0f;
             gameManager.stage += 1;
         }
