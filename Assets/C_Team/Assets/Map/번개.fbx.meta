@@ -1,0 +1,344 @@
+fileFormatVersion: 2
+guid: f60d2fa714fe6f2448da95274e81ddd6
+ModelImporter:
+  serializedVersion: 24501
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Gold
+    second: {fileID: 2100000, guid: 07549a83a0de69b44930dab7039dec76, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Outline
+    second: {fileID: 2100000, guid: 80cf8e1ed28e51942b3ac4596e57c4f3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_SacredGold
+    second: {fileID: 2100000, guid: bce5fa429bc809e40b2ac0d46a0b7a29, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_Bolt
+    second: {fileID: 2100000, guid: 7a769eb53b834ac40b8999759acea3a9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_Cliff
+    second: {fileID: 2100000, guid: e38444a987f2b954982d24842db28778, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_CliffDark
+    second: {fileID: 2100000, guid: 35fca9d67664cea4dad20bea5d709a44, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_Cloud
+    second: {fileID: 2100000, guid: 06669567e384a034390f8f2a50964a09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_CloudLight
+    second: {fileID: 2100000, guid: 6c4de05b8462d6044bae94184baf2c00, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_CrystalCyan
+    second: {fileID: 2100000, guid: 2d25641f480a4bf409cce56a50f4af25, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_CrystalViolet
+    second: {fileID: 2100000, guid: 31955960fca56014f91eec2406f1998d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_CrystalYellow
+    second: {fileID: 2100000, guid: b3eb02a55175e2743b6892777e39f0d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_DragonBelly
+    second: {fileID: 2100000, guid: 29544feca9e4f5442866e841e88e6028, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_DragonEye
+    second: {fileID: 2100000, guid: 51ab2ea340c30a34aaabed225ef3beaf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_DragonSpike
+    second: {fileID: 2100000, guid: b6fb6be533a5b6943aef19c3ef4abdd5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_DragonYellow
+    second: {fileID: 2100000, guid: 3eb81ff5975c8324099027a87ddf8428, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_DragonYellowLight
+    second: {fileID: 2100000, guid: 6e06830d1ec7e034daf0ced8ab365578, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_FloatRock
+    second: {fileID: 2100000, guid: fe76992c85a2a884f9bf221388fe7cc6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_Foam
+    second: {fileID: 2100000, guid: 3503edfab35c82445a043f54e525eee3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_Grass
+    second: {fileID: 2100000, guid: d3d37fa833385df45bce54c4842df63c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_GrassDark
+    second: {fileID: 2100000, guid: da6560a06a6d265458c42dfd63dfdffa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_LakeBed
+    second: {fileID: 2100000, guid: c84a809647435594da1d7a583dc36065, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_Lotus
+    second: {fileID: 2100000, guid: 7c744f38e96012e489f4c7cefb4db985, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_LotusLight
+    second: {fileID: 2100000, guid: a8860c4417221af4585f857a89b03c07, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_Metal
+    second: {fileID: 2100000, guid: 8e1aac8dfff97e747be902ceab2023b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_Outline
+    second: {fileID: 2100000, guid: 78cb4ca7f21068845a34f5c835a43fa9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_Path
+    second: {fileID: 2100000, guid: 5a0550baaa90bdc4d8117a11cf0afc10, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_PathTile
+    second: {fileID: 2100000, guid: eba524941b6067043a42a62f425ac563, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_Reed
+    second: {fileID: 2100000, guid: 9b9dff4671156b74e8f2661b91156325, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_ReedTip
+    second: {fileID: 2100000, guid: 47598bb80efc0df4db78a19ffdf50be6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_RockSide
+    second: {fileID: 2100000, guid: d472e192e4fd4fd43af98c469404ca9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_RoofViolet
+    second: {fileID: 2100000, guid: 3650a491903c3d2429b8f0e3d830fcbb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_RoofVioletDark
+    second: {fileID: 2100000, guid: ba20407e9efd4fc40826e268b10df5fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_Spark
+    second: {fileID: 2100000, guid: 7e035bdf915d80143bbefb7d2563547b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_SparkOrb
+    second: {fileID: 2100000, guid: 5c35447e353f25b47b24b0f10f1ae742, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_SparkOrb2
+    second: {fileID: 2100000, guid: 394bd647885a1cf4c8159d856f0e0427, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_SpawnMagic
+    second: {fileID: 2100000, guid: e6789e226afcd774fb0001dab974d4c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_Stone
+    second: {fileID: 2100000, guid: dc41dd347c42540478ee917ada8397b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_StoneDark
+    second: {fileID: 2100000, guid: cf3dcc074a1ba7d409e611a625e368e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_StormFall
+    second: {fileID: 2100000, guid: 888ddf11087d9764c9a3101635a30f65, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_StormLeaf
+    second: {fileID: 2100000, guid: 12f2345e00e001d4891c8839dffa4da8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_StormLeafDark
+    second: {fileID: 2100000, guid: d47a01e145c35d941840817c6061edfe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_StormWater
+    second: {fileID: 2100000, guid: aa43568f76b233f4590fec191e1e952f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_TempleStone
+    second: {fileID: 2100000, guid: 44247f9f4769dda459d01f2e8229f690, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_TempleStoneLight
+    second: {fileID: 2100000, guid: 3998d7d9e6cacf64982dd843e9f4e9c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_ThunderOrb
+    second: {fileID: 2100000, guid: a17c8cfe01fff874e9c1823866f9e846, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_T_TrunkDark
+    second: {fileID: 2100000, guid: c3c97f0811a4df949bc384e611ffff62, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
