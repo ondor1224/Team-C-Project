@@ -40,6 +40,26 @@ namespace Jain
                 enemy.damage = 10f;
                 enemy.speed = 0.4f;
             }
+            else if (position == 2)
+            {
+                enemy.damage = 20f;
+                enemy.speed = 0.9f;
+            }
+            else if (position == 3)
+            {
+                enemy.damage = 35f;
+                enemy.speed = 0.2f;
+            }
+            else if (position == 4)
+            {
+                enemy.damage = 25f;
+                enemy.speed = 0.6f;
+            }
+            else
+            {
+                enemy.damage = 50f;
+                enemy.speed = 1.2f;
+            }
         }
 
         void Update()
@@ -49,7 +69,11 @@ namespace Jain
             {
                 if (attackDelta <= 0f)
                 {
-                    Boss1Attack();
+                    if (position == 1) Boss1Attack();
+                    else if (position == 2) Boss2Attack();
+                    else if (position == 3) Boss3Attack();
+                    else if (position == 4) Boss4Attack();
+                    else FinalBossAttack();
                 }
             }
         }
@@ -81,6 +105,39 @@ namespace Jain
             }
         }
 
+        void Boss2Attack()
+        {
+            pattern = Random.Range(0, 2);
+            if (pattern == 0)
+            {
+                if (!isDrotShot)
+                {
+                    StartCoroutine("DropShot");
+                }
+            }
+            else
+            {
+                if (!isDrotShot)
+                {
+                    Swing();
+                }
+            }
+        }
+
+        void Boss3Attack()
+        {
+
+        }
+        void Boss4Attack()
+        {
+
+        }
+
+        void FinalBossAttack()
+        {
+
+        }
+
         IEnumerator DropShot()
         {
             isDrotShot = true;
@@ -89,7 +146,7 @@ namespace Jain
             yield return new WaitForSeconds(1.2f);
             anim.SetTrigger("DropShot");
             yield return new WaitForSeconds(0.95f);
-            Instantiate(pattern1, transform.position + new Vector3(0.9f, -1.2f, 0f), pattern1.transform.rotation);
+            Instantiate(pattern1, transform.position + new Vector3(1.5f, -1.2f, 0f), pattern1.transform.rotation);
             yield return new WaitForSeconds(0.5f);
             attackDelta = 4.5f;
             isDrotShot = false;
@@ -98,7 +155,7 @@ namespace Jain
         void Swing()
         {
             anim.SetTrigger("Swing");
-            Instantiate(pattern2, transform.position + new Vector3(0.7f, -0.4f, 0f), pattern2.transform.rotation);
+            Instantiate(pattern2, transform.position + new Vector3(2.8f, -0.4f, 0f), pattern2.transform.rotation);
             attackDelta = 2.5f;
         }
 
