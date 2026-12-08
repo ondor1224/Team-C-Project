@@ -1,9 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
-using UnityEditor.SceneManagement;
-using UnityEngine.UI;
 using UnityEngine;
+using TMPro;
 
 namespace Jain
 {
@@ -37,7 +35,10 @@ namespace Jain
         public GameObject bossTimeLine;
         public GameObject mainCamera;
         public GameObject bossName;
-        public Text bossTitle;
+        public TMP_Text bossTitle;
+
+        //특정 색깔을 리스트화
+        private List<TMP_ColorGradient> bossPreset = new List<TMP_ColorGradient>();
 
         //모든 몹을 리스트화
         public List<GameObject> enemyList = new List<GameObject>();

@@ -9,8 +9,8 @@ EditorBuildSettings:
     path: Assets/C_Team/UI/Snenes/Start.unity
     guid: 82d72e822ca9ee6449137081843769f7
   - enabled: 1
-    path: Assets/C_Team/UI/Snenes/Game.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Jain/Game.unity
+    guid: 2021330d194a649488d1ba6aeb22af95
   - enabled: 1
     path: Assets/C_Team/UI/Snenes/Gacha.unity
     guid: 09a9ed4f04f4bb3488c2282cb48ffbb7
