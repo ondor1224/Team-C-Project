@@ -7,10 +7,10 @@ namespace Jain
         private Rigidbody rb;
 
         //던지는 힘의 세기
-        public float throwForce = 5f;
+        public float throwForce = 10f;
 
         //회전하는 힘의 세기
-        public float torqueForce = 10f;
+        public float torqueForce = 20f;
 
         //오브젝트의 물리적인 움직임이 정지
         public bool isStopped = false;

@@ -17,6 +17,8 @@ namespace Jain
 
         //해당 코루틴이 발동 중인지 감지함
         bool isDrotShot;
+        bool isHeal;
+        bool isAttack;
 
         //공격 패턴
         public GameObject pattern1;
@@ -38,26 +40,36 @@ namespace Jain
             if (position == 1)
             {
                 enemy.damage = 10f;
+                enemy.hp = 250f;
+                enemy.maxHp = enemy.hp;
                 enemy.speed = 0.4f;
             }
             else if (position == 2)
             {
                 enemy.damage = 20f;
+                enemy.hp = 400f;
+                enemy.maxHp = enemy.hp;
                 enemy.speed = 0.9f;
             }
             else if (position == 3)
             {
                 enemy.damage = 35f;
+                enemy.hp = 370f;
+                enemy.maxHp = enemy.hp;
                 enemy.speed = 0.2f;
             }
             else if (position == 4)
             {
                 enemy.damage = 25f;
+                enemy.hp = 760f;
+                enemy.maxHp = enemy.hp;
                 enemy.speed = 0.6f;
             }
             else
             {
                 enemy.damage = 50f;
+                enemy.hp = 1000f;
+                enemy.maxHp = enemy.hp;
                 enemy.speed = 1.2f;
             }
         }
@@ -117,17 +129,29 @@ namespace Jain
             }
             else
             {
-                if (!isDrotShot)
-                {
-                    Swing();
-                }
+                Swing();
             }
         }
 
         void Boss3Attack()
         {
-
+            pattern = Random.Range(0, 2);
+            if (pattern == 0)
+            {
+                if (!isHeal)
+                {
+                    StartCoroutine("Heal");
+                }
+            }
+            else
+            {
+                if (!isAttack)
+                {
+                    StartCoroutine("Attack");
+                }
+            }
         }
+
         void Boss4Attack()
         {
 
@@ -138,8 +162,35 @@ namespace Jain
 
         }
 
+        IEnumerator Heal()
+        {
+            isHeal = true;
+            anim.SetTrigger("Heal");
+            if (enemy.hp / enemy.maxHp < 1f)
+            {
+                if (enemy.hp > enemy.maxHp - 50f) enemy.hp += enemy.hp - (enemy.maxHp - 50f);
+                else enemy.hp += 50f;
+            }
+            yield return new WaitForSeconds(0.5f);
+            Instantiate(pattern1, transform.position + new Vector3(2.3f, 0f, -0.1f), pattern1.transform.rotation);
+            attackDelta = 5f;
+            isHeal = false;
+        }
+
+        IEnumerator Attack()
+        {
+            //추가 작업 필요 - 오브젝트 생성 및 공격 매커니즘 미구현
+            isAttack = true;
+            anim.SetTrigger("Attack");
+            yield return new WaitForSeconds(0.5f);
+            Instantiate(pattern2, transform.position, pattern2.transform.rotation);
+            attackDelta = 3.5f;
+            isAttack = false;
+        }
+
         IEnumerator DropShot()
         {
+            //추가 작업 필요 - 공격 매커니즘 미구현
             isDrotShot = true;
             float jumpPower = 10f;
             rb.AddForce(Vector3.up * jumpPower, ForceMode.Impulse);
@@ -154,6 +205,7 @@ namespace Jain
 
         void Swing()
         {
+            //추가 작업 필요 - 공격 매커니즘 미구현
             anim.SetTrigger("Swing");
             Instantiate(pattern2, transform.position + new Vector3(2.8f, -0.4f, 0f), pattern2.transform.rotation);
             attackDelta = 2.5f;

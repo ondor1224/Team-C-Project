@@ -10,6 +10,15 @@ namespace Jain
         //적의 이동속도를 조절함
         public float speed;
 
+        //적의 최대 체력
+        public float maxHp;
+
+        //적의 체력
+        public float hp;
+
+        //적의 회복 능력 수치
+        public float heal;
+
         //플레이어 범위에 들어왔나?
         public bool radiusCheck;
 
