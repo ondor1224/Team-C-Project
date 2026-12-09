@@ -36,6 +36,8 @@ namespace Jain
         public GameObject bossTimeLine;
         public GameObject mainCamera;
         public GameObject bossName;
+        public GameObject card;
+        public GameObject rawImage;
         public TMP_Text bossTitle;
 
         //특정 색깔을 리스트화
@@ -129,6 +131,8 @@ namespace Jain
                         mapList[9].SetActive(true);
                     }
                     Enemy bossEnemy = bossMob.GetComponent<Enemy>();
+                    card.SetActive(false);
+                    rawImage.SetActive(false);
                     bossTimeLine.SetActive(true);
                     Instantiate(bossMob, enemyTower.transform.position + new Vector3(2.6f, 0f, 0f), bossMob.transform.rotation);
                     bossEnemy.BossCancell();
@@ -162,6 +166,8 @@ namespace Jain
                     }
                     yield return new WaitForSeconds(2.8f); //3.5f
                     bossTimeLine.SetActive(false);
+                    card.SetActive(true);
+                    rawImage.SetActive(true);
                     bossName.SetActive(false);
                     mainCamera.transform.position = new Vector3(0f, 13.37f, 8.35f);
                     mainCamera.transform.rotation = Quaternion.Euler(new Vector3(50f, 180f, 0f));

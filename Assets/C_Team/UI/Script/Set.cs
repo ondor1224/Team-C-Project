@@ -38,11 +38,8 @@ public class sET : MonoBehaviour
        
         else if(Set.Count < 10)
         {
-            
             Set.Add(cardId);
             click[cardId].SetActive(true);
         }
-      
-
     }
 }
