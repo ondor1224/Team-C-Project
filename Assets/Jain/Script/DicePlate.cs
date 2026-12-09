@@ -21,28 +21,29 @@ namespace Jain
         private void OnTriggerStay(Collider other)
         {
             Dice dice = GameObject.Find("Dice").GetComponent<Dice>();
+            Card card = GameObject.Find("Card").GetComponent<Card>();
 
             if (dice.isStopped == true)
             {
                 switch (other.name)
                 {
                     case "1":
-                        Debug.Log("주사위 : 2");
+                        card.diceNum = 2;
                         break;
                     case "2":
-                        Debug.Log("주사위 : 1");
+                        card.diceNum = 1;
                         break;
                     case "3":
-                        Debug.Log("주사위 : 4");
+                        card.diceNum = 4;
                         break;
                     case "4":
-                        Debug.Log("주사위 : 3");
+                        card.diceNum = 3;
                         break;
                     case "5":
-                        Debug.Log("주사위 : 6");
+                        card.diceNum = 6;
                         break;
                     case "6":
-                        Debug.Log("주사위 : 5");
+                        card.diceNum = 5;
                         break;
                 }
             }

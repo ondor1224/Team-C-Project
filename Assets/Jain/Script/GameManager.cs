@@ -1,7 +1,8 @@
+using Codice.CM.Client.Differences.Graphic;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 
 namespace Jain
 {
@@ -38,10 +39,14 @@ namespace Jain
         public TMP_Text bossTitle;
 
         //Æ¯Á¤ »ö±òÀ» ¸®½ºÆ®È­
-        private List<TMP_ColorGradient> bossPreset = new List<TMP_ColorGradient>();
+        public List<TMP_ColorGradient> bossPreset = new List<TMP_ColorGradient>();
+        public TextMeshProUGUI bossColor;
 
         //¸ðµç ¸÷À» ¸®½ºÆ®È­
         public List<GameObject> enemyList = new List<GameObject>();
+
+        //¸ðµç ¸ÊÀ» ¸®½ºÆ®È­
+        public List<GameObject> mapList = new List<GameObject>();
 
         void Update()
         {
@@ -89,7 +94,7 @@ namespace Jain
                 if (enemyList.Count < enemyCount && stage % 3 != 0)
                 {
                     GameObject enemyMob = enemy[Random.Range(0, enemy.Length)];
-                    enemyList.Add(Instantiate(enemyMob, enemyTower.transform.position + new Vector3(2.6f, 0f, 0f), enemyMob.transform.rotation));
+                    enemyList.Add(Instantiate(enemyMob, enemyTower.transform.position + new Vector3(2.6f, -2f, 0f), enemyMob.transform.rotation));
                     yield return new WaitForSeconds(delayTime);
                 }
                 //º¸½º ½ºÅ×ÀÌÁö¿¡¼­ º¸½º°¡ ÇÑ¹øµµ ¼ÒÈ¯µÇÁö ¾Ê¾ÒÀ¸¸é ½ÇÇà
@@ -98,18 +103,63 @@ namespace Jain
                     bossCheck = 1;
                     int i = stage / 3;
                     GameObject bossMob = boss[i - 1];
+                    if (i == 1)
+                    {
+                        mapList[0].SetActive(false);
+                        mapList[1].SetActive(true);
+                    }
+                    else if (i == 2)
+                    {
+                        mapList[2].SetActive(false);
+                        mapList[3].SetActive(true);
+                    }
+                    else if (i == 3)
+                    {
+                        mapList[4].SetActive(false);
+                        mapList[5].SetActive(true);
+                    }
+                    else if (i == 4)
+                    {
+                        mapList[6].SetActive(false);
+                        mapList[7].SetActive(true);
+                    }
+                    else if (i == 5)
+                    {
+                        mapList[8].SetActive(false);
+                        mapList[9].SetActive(true);
+                    }
                     Enemy bossEnemy = bossMob.GetComponent<Enemy>();
                     bossTimeLine.SetActive(true);
-                    Instantiate(bossMob, enemyTower.transform.position + new Vector3(2.6f, 2f, 0f), bossMob.transform.rotation);
+                    Instantiate(bossMob, enemyTower.transform.position + new Vector3(2.6f, 0f, 0f), bossMob.transform.rotation);
                     bossEnemy.BossCancell();
                     yield return new WaitForSeconds(delayTime);
                     yield return new WaitForSeconds(0.7f);
                     bossName.SetActive(true);
-                    if (stage / 3 == 1) bossTitle.text = "Ã¶Ç÷ÀÇ ÆÐ¿Õ \"¿ÀÅ©¿Õ\"";
-                    else if (stage / 3 == 2) bossTitle.text = "±¾ÁÖ¸° ´Á´ë \"Áü½Â¿Õ\"";
-                    else if (stage / 3 == 3) bossTitle.text = "¸ÁÀÚµéÀÇ ¿Õ \"»ç·É¿Õ\"";
-                    else if (stage / 3 == 4) bossTitle.text = "¸¶¼®ÀÇ ¼öÈ£ÀÚ \"°ñ·½¿Õ\"";
-                    else if (stage / 3 == 5) bossTitle.text = "¸¶°èÀÇ ÁÖÀÎ \"¸¶¿Õ\"";
+                    if (i == 1)
+                    {
+                        bossTitle.text = "Ã¶Ç÷ÀÇ ÆÐ¿Õ \"¿ÀÅ©¿Õ\"";
+                        bossColor.colorGradientPreset = bossPreset[0];
+                    }
+                    else if (i == 2)
+                    {
+                        bossTitle.text = "±¾ÁÖ¸° ´Á´ë \"Áü½Â¿Õ\"";
+                        bossColor.colorGradientPreset = bossPreset[1];
+                    }
+                    else if (i == 3)
+                    {
+                        bossTitle.text = "¸ÁÀÚµéÀÇ ¿Õ \"»ç·É¿Õ\"";
+                        bossColor.colorGradientPreset = bossPreset[2];
+                    }
+                    else if (i == 4)
+                    {
+                        bossTitle.text = "¸¶¼®ÀÇ ¼öÈ£ÀÚ \"°ñ·½¿Õ\"";
+                        bossColor.colorGradientPreset = bossPreset[3];
+                    }
+                    else if (i == 5)
+                    {
+                        bossTitle.text = "¸¶°èÀÇ ÁÖÀÎ \"¸¶¿Õ\"";
+                        bossColor.colorGradientPreset = bossPreset[4];
+                    }
                     yield return new WaitForSeconds(2.8f); //3.5f
                     bossTimeLine.SetActive(false);
                     bossName.SetActive(false);

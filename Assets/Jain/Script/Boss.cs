@@ -213,6 +213,26 @@ namespace Jain
 
         private void OnDestroy()
         {
+            if (gameManager.stage / 3 == 1)
+            {
+                gameManager.mapList[1].SetActive(false);
+                gameManager.mapList[2].SetActive(true);
+            }
+            else if (gameManager.stage / 3 == 2)
+            {
+                gameManager.mapList[3].SetActive(false);
+                gameManager.mapList[4].SetActive(true);
+            }
+            else if (gameManager.stage / 3 == 3)
+            {
+                gameManager.mapList[5].SetActive(false);
+                gameManager.mapList[6].SetActive(true);
+            }
+            else if (gameManager.stage / 3 == 4)
+            {
+                gameManager.mapList[7].SetActive(false);
+                gameManager.mapList[8].SetActive(true);
+            }
             gameManager.bossCheck = 0;
             gameManager.money += 100;
             gameManager.stageTime = 0f;

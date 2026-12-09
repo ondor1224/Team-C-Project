@@ -22,11 +22,6 @@ namespace Jain
 
         void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Space))
-            {
-                RollDice();
-            }
-
             // 오브젝트가 물리적으로 수면 상태에 들어갔는지 확인
             if (rb.IsSleeping() && !isStopped)
             {

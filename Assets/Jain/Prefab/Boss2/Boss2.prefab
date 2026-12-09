@@ -297,6 +297,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Jain::Jain.Enemy
   damage: 0
   speed: 0
+  maxHp: 0
+  hp: 0
+  heal: 0
   radiusCheck: 0
 --- !u!114 &1199146148908146297
 MonoBehaviour:
