@@ -50,6 +50,14 @@ namespace Jain
         //모든 맵을 리스트화
         public List<GameObject> mapList = new List<GameObject>();
 
+        //컴포넌트
+        GameDateManager gameDateManager;
+
+        private void Start()
+        {
+            gameDateManager = GameObject.Find("GameDateManager").GetComponent<GameDateManager>();
+        }
+
         void Update()
         {
             time += Time.deltaTime;
@@ -73,12 +81,16 @@ namespace Jain
                     if (stage % 3 == 0)
                     {
                         money += 10;
+                        gameDateManager.money += money;
+                        gameDateManager.SaveDate();
                         shop.SetActive(true);
                         Time.timeScale = 0f;
                     }
                     else
                     {
                         money += 10;
+                        gameDateManager.money += money;
+                        gameDateManager.SaveDate();
                     }
                 }
                 else
@@ -175,11 +187,14 @@ namespace Jain
                 //모든 조건을 충족하지 않을때 실행
                 else
                 {
-                    for (int i = 0; i < enemyCount; i++)
+                    if (enemyList.Count != 0)
                     {
-                        if (enemyList[i] == null)
+                        for (int i = 0; i < enemyCount; i++)
                         {
-                            enemyList.RemoveAt(i);
+                            if (enemyList[i] == null)
+                            {
+                                enemyList.RemoveAt(i);
+                            }
                         }
                     }
                 }

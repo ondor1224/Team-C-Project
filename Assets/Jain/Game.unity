@@ -4422,7 +4422,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   delayTime: 1.5
   enemyCount: 10
-  stage: 1
+  stage: 3
   stageTime: 0
   bossCheck: 0
   money: 0

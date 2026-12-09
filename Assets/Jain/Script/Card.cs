@@ -34,7 +34,7 @@ public class Card : MonoBehaviour
     void Update()
     {
         deltaMin();
-        if (cost <= 10)
+        if (cost < 10)
         {
             if (delta <= 0f)
             {
