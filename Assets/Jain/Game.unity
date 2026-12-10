@@ -522,6 +522,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &231871811 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3901611221627188643, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+  m_PrefabInstance: {fileID: 4199397069850451526}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &242956851
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -718,6 +723,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &395618694 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6996584509608264531, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+  m_PrefabInstance: {fileID: 4199397069850451526}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &436415496 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6897621956333054825, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+  m_PrefabInstance: {fileID: 4199397069850451526}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &450712125
 GameObject:
   m_ObjectHideFlags: 0
@@ -907,6 +922,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Jain::Jain.DemoPlayer
   hp: 10
   playerRadius: {fileID: 1386531124}
+--- !u!1 &466362033 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4067338360254803325, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+  m_PrefabInstance: {fileID: 4199397069850451526}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &469619354
 GameObject:
   m_ObjectHideFlags: 0
@@ -1171,6 +1191,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &566309538 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2388821213419512824, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+  m_PrefabInstance: {fileID: 4199397069850451526}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &626377748
 GameObject:
   m_ObjectHideFlags: 0
@@ -1405,6 +1430,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &878035363 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1964851688144126176, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+  m_PrefabInstance: {fileID: 4199397069850451526}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &935312082 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3925844738869534731, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
@@ -2257,6 +2287,12 @@ MonoBehaviour:
   bossName: {fileID: 379323088}
   card: {fileID: 2102608728}
   rawImage: {fileID: 1970844769}
+  UI1: {fileID: 436415496}
+  UI2: {fileID: 466362033}
+  UI3: {fileID: 395618694}
+  UI4: {fileID: 231871811}
+  UI5: {fileID: 878035363}
+  UI6: {fileID: 566309538}
   bossTitle: {fileID: 379323090}
   bossPreset:
   - {fileID: 11400000, guid: df26f5d88f7ea6245bed7befdd3fc9c4, type: 2}
@@ -2747,7 +2783,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3925844738869534731, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4953010866119357788, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: m_Pivot.x
