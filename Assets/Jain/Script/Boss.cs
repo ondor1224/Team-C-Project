@@ -234,7 +234,7 @@ namespace Jain
                 gameManager.mapList[8].SetActive(true);
             }
             gameManager.bossCheck = 0;
-            gameManager.money += 100;
+            GameManager.money += 100;
             gameManager.stageTime = 0f;
             gameManager.stage += 1;
         }

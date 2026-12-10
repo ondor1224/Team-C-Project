@@ -1,16 +1,30 @@
 using Jain;
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+
 
 public class Card : MonoBehaviour
 {
     //캐릭터 데이터 가져오면 캐릭터 카드에 띄우기
+    public GameObject[] card;
+    public int max = 3;
+    public List<int> Recycling = new List<int>();
+    public List<int> atmosphere = new List<int>();
+    //캐릭터 소환 딜레이
+    public GameObject DelayUI;
+
+
 
     //가져올 주사위 숫자
     public int diceNum;
 
     //가지고 있는 코스트
     public int cost;
+    public int maxCost = 100;
+    public Slider costSlider;
 
     //해당 카드에 필요한 코스트
     public int askCost_Cord0;
@@ -25,13 +39,61 @@ public class Card : MonoBehaviour
 
     //오브젝트
     public Text costUI;
+    
+  
 
-    void Start()
+    public void Awake()
     {
         dice = GameObject.Find("Dice").GetComponent<Dice>();
+     
+    }
+    public void Start()
+    {
+        costSlider.maxValue = maxCost;
+        costSlider.value = cost;
+        costUI.text = $"{cost}/100";
+        
+        foreach (int Num in M.Set)
+        {
+           if (!Recycling.Contains(Num) && !atmosphere.Contains(Num))
+            {
+                atmosphere.Add(Num);
+            }
+
+            AddCard();
+        }
+
+
     }
 
-    void Update()
+    public void AddCard()
+    {
+        while (atmosphere.Count > 0 && GetActiveCardCount() < max)
+        {
+            int randomCardId = UnityEngine.Random.Range(0, atmosphere.Count);
+            int nextCardId = atmosphere[randomCardId];
+            atmosphere.RemoveAt(randomCardId);
+            if (card[nextCardId] != null)
+            {
+                card[nextCardId].SetActive(true);
+            }
+        }
+    }
+
+    public int GetActiveCardCount()
+    {
+        int count = 0;
+        for (int i = 0; i < card.Length; i++)
+        {
+            if (card[i] != null && card[i].activeSelf)
+            {
+                count++;
+            }
+        }
+        return count;
+        }
+
+        void Update()
     {
         deltaMin();
         if (cost <= 10)
@@ -55,36 +117,44 @@ public class Card : MonoBehaviour
 
     void ReloadUI()
     {
-        costUI.text = cost.ToString();
+        costUI.text = $"{cost}/100";
+        costSlider.value = cost;
     }
 
-    public void Card0()
+
+    public void SelectCard(int cardId, int requiredCost)
     {
-        if (cost >= askCost_Cord0)
+        if (cost >= requiredCost)
         {
             dice.RollDice();
-            cost -= askCost_Cord0;
+            cost -= requiredCost;
             ReloadUI();
+            card[cardId].SetActive(false);
+            Recycling.Add(cardId);
+            AddCard();
+
         }
+
+        if (Recycling.Count >= max)
+        {
+            foreach (int id in Recycling)
+            {
+                if (!atmosphere.Contains(id))
+                {
+                    atmosphere.Add(id);
+                }
+            }
+            Recycling.Clear();
+        }
+
+
+
+
     }
 
-    public void Card1()
+    public void cardClick(int cardId)
     {
-        if (cost >= askCost_Cord1)
-        {
-            dice.RollDice();
-            cost -= askCost_Cord1;
-            ReloadUI();
-        }
-    }
-
-    public void Card2()
-    {
-        if (cost >= askCost_Cord2)
-        {
-            dice.RollDice();
-            cost -= askCost_Cord2;
-            ReloadUI();
-        }
+        SelectCard(cardId, askCost_Cord1);
+        
     }
 }

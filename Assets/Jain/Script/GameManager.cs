@@ -3,11 +3,16 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Jain
 {
     public class GameManager : MonoBehaviour
     {
+
+        public Text moneyText;
+        public Text stageText;
+        public Text stageTimeText;
         //생성 딜레이 시간
         public float delayTime;
 
@@ -24,7 +29,7 @@ namespace Jain
         public int bossCheck;
 
         //플레이어가 가진 돈
-        public int money;
+        public static int money;
 
         float time;
 
@@ -49,6 +54,14 @@ namespace Jain
 
         //모든 맵을 리스트화
         public List<GameObject> mapList = new List<GameObject>();
+
+        public void UpdateAllUI()
+        {
+            moneyText.text = $"{money.ToString("N0")}원";
+            stageText.text = $"{stage}스테이지";
+            stageTimeText.text = $"{stageTime.ToString("F2")}초";
+            
+        }
 
         void Update()
         {
@@ -86,6 +99,7 @@ namespace Jain
                     stageTime += Time.deltaTime;
                 }
             }
+            UpdateAllUI();
         }
 
         IEnumerator EnemySpawn()
