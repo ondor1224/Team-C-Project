@@ -29,7 +29,7 @@ namespace Jain
         public int bossCheck;
 
         //플레이어가 가진 돈
-        public static int money;
+        public static int money = 100;
 
         float time;
 

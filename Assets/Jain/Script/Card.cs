@@ -51,7 +51,7 @@ public class Card : MonoBehaviour
     {
         costSlider.maxValue = maxCost;
         costSlider.value = cost;
-        costUI.text = $"{cost}/100";
+        costUI.text = $"{cost}/{maxCost}";
         
         foreach (int Num in M.Set)
         {
@@ -93,8 +93,11 @@ public class Card : MonoBehaviour
         return count;
         }
 
-        void Update()
-    {
+     public void Update()
+     {
+        costSlider.maxValue = maxCost;
+        costSlider.value = cost;
+        costUI.text = $"{cost}/{maxCost}";
         deltaMin();
         if (cost <= 10)
         {
@@ -105,7 +108,7 @@ public class Card : MonoBehaviour
                 ReloadUI();
             }
         }
-    }
+     }
 
     void deltaMin()
     {
@@ -117,8 +120,10 @@ public class Card : MonoBehaviour
 
     void ReloadUI()
     {
-        costUI.text = $"{cost}/100";
+
+        costUI.text = $"{cost}/{maxCost}";
         costSlider.value = cost;
+        costSlider.maxValue = maxCost;
     }
 
 
@@ -146,15 +151,21 @@ public class Card : MonoBehaviour
             }
             Recycling.Clear();
         }
-
-
-
-
     }
 
     public void cardClick(int cardId)
     {
-        SelectCard(cardId, askCost_Cord1);
-        
+        if(cardId == 0)
+        {
+            SelectCard(cardId, askCost_Cord0);
+        }
+        else if(cardId == 1)
+        {
+            SelectCard(cardId, askCost_Cord1);
+        }
+        else if(cardId == 2)
+        {
+            SelectCard(cardId, askCost_Cord2);
+        }
     }
 }

@@ -1,6 +1,7 @@
 using Jain;
 using UnityEngine;
 using TMPro;
+using log4net.Appender;
 
 public class Store : MonoBehaviour
 {
@@ -24,11 +25,23 @@ public class Store : MonoBehaviour
     public int costBonusPerLevel = 25;
     public int hpBonusPerLevel = 10;
     public int AttackPowerBonusPerLevel = 10;
+    //임시 지정 값
+    public int saveAttackPowerUpgradeLevel;
+    public int saveHpUpgradeLevel;
+    public Card card;
 
-    
+
+
 
     public GameManager gameManager;
     public TMP_Text[] UpgradeTexts;
+    public GameObject[] ClickOn;
+
+    public void Start()
+    {
+        UpdateUpgradeTexts();
+        CheckClickOn();
+    }
 
     public void ClickCard(int index)
     {
@@ -36,20 +49,51 @@ public class Store : MonoBehaviour
         {
             Upgradeleveal[index]--;
             Click = -1;
+            ClickOn[index].SetActive(false);
         }
-        else
+        else if (Click == -1 && Upgradeleveal[index] < MaxUpgradeLevel)
         {
             Upgradeleveal[index]++;
             Click = index;
+            ClickOn[index].SetActive(true);
         }
 
-        for (int i = 0; i < Upgradeleveal.Length; i++)
-        {
-            if (UpgradeTexts[i] != null)
-            {
-                UpgradeTexts[i].text = $"단계: {Upgradeleveal[i]}";
-            }
+        UpdateUpgradeTexts();
+    }
 
+    public void UpdateUpgradeTexts()
+    {
+        for (int i = 0; i < UpgradeTexts.Length; i++)
+        {
+            UpgradeTexts[i].text = $"단계: {Upgradeleveal[i]} / {MaxUpgradeLevel}";
+        }
+    }
+
+    public void SaveMenu()
+    {
+        if (Click == 0 && card != null)
+        {
+            card.maxCost += costBonusPerLevel;
+            
+        }
+        if (Click == 1 && card != null)
+        {
+            saveAttackPowerUpgradeLevel += AttackPowerBonusPerLevel;
+        }
+        if (Click == 2 && card != null)
+        {
+            saveHpUpgradeLevel += hpBonusPerLevel;
+        }
+
+        Click = -1;
+        CheckClickOn();
+    }
+
+    public void CheckClickOn()
+    {
+        for(int i = 0; i < ClickOn.Length; i++)
+        {
+            ClickOn[i].SetActive(false);
         }
     }
 
