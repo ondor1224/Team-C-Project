@@ -1,11 +1,34 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
+    public GameObject NotSatrt;
+    
+    public void Awake()
+    {
+        NotSatrt = GameObject.Find("Canvas").transform.Find("NotStart").gameObject;
+    }
+
     public void StartGameButton()
     {
-        SceneManager.LoadScene("Game");
+        if (M.Set.Count < 10)
+        {
+            NotSatrt.SetActive(true);
+            
+        }
+        else
+        {
+            SceneManager.LoadScene("Game");
+        }
+           
+
+    }
+
+    public void X()
+    {
+        NotSatrt.SetActive(false);
     }
 
     public void RoomGameButton()

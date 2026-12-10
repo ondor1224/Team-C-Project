@@ -3,11 +3,16 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Jain
 {
     public class GameManager : MonoBehaviour
     {
+
+        public Text moneyText;
+        public Text stageText;
+        public Text stageTimeText;
         //생성 딜레이 시간
         public float delayTime;
 
@@ -24,7 +29,7 @@ namespace Jain
         public int bossCheck;
 
         //플레이어가 가진 돈
-        public int money;
+        public static int money;
 
         float time;
 
@@ -50,12 +55,12 @@ namespace Jain
         //모든 맵을 리스트화
         public List<GameObject> mapList = new List<GameObject>();
 
-        //컴포넌트
-        GameDateManager gameDateManager;
-
-        private void Start()
+        public void UpdateAllUI()
         {
-            gameDateManager = GameObject.Find("GameDateManager").GetComponent<GameDateManager>();
+            moneyText.text = $"{money.ToString("N0")}원";
+            stageText.text = $"{stage}스테이지";
+            stageTimeText.text = $"{stageTime.ToString("F2")}초";
+            
         }
 
         void Update()
@@ -81,16 +86,12 @@ namespace Jain
                     if (stage % 3 == 0)
                     {
                         money += 10;
-                        gameDateManager.money += money;
-                        gameDateManager.SaveDate();
                         shop.SetActive(true);
                         Time.timeScale = 0f;
                     }
                     else
                     {
                         money += 10;
-                        gameDateManager.money += money;
-                        gameDateManager.SaveDate();
                     }
                 }
                 else
@@ -98,6 +99,7 @@ namespace Jain
                     stageTime += Time.deltaTime;
                 }
             }
+            UpdateAllUI();
         }
 
         IEnumerator EnemySpawn()
@@ -187,14 +189,11 @@ namespace Jain
                 //모든 조건을 충족하지 않을때 실행
                 else
                 {
-                    if (enemyList.Count != 0)
+                    for (int i = 0; i < enemyCount; i++)
                     {
-                        for (int i = 0; i < enemyCount; i++)
+                        if (enemyList[i] == null)
                         {
-                            if (enemyList[i] == null)
-                            {
-                                enemyList.RemoveAt(i);
-                            }
+                            enemyList.RemoveAt(i);
                         }
                     }
                 }

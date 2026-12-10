@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System.Collections;
 
-public class sET : MonoBehaviour
+public class Sete : MonoBehaviour
 {
     public GameObject[] card;
     public GameObject[] click;
-    public static List<int>Set = new List<int>();
+    public GameObject AllSet;
+    public static List<int> Set => M.Set;
     public void Start()
     {
         foreach (int Num in Gg.duplicateNum)
@@ -23,6 +25,11 @@ public class sET : MonoBehaviour
         }
     }
 
+    public void Awake()
+    {
+        AllSet = GameObject.Find("Canvas").transform.Find("AllSet").gameObject;
+    }
+
     public void SetCard(int cardId)
     {
         if (Set.Contains(cardId))
@@ -33,7 +40,7 @@ public class sET : MonoBehaviour
 
         else if (Set.Count >= 10)
         {
-            Debug.Log("배치가능한 아군이 다 차있습니다.");
+            AllSet.SetActive(true);
         }
        
         else if(Set.Count < 10)

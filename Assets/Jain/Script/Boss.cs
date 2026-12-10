@@ -29,7 +29,6 @@ namespace Jain
         GameManager gameManager;
         Animator anim;
         Rigidbody rb;
-        GameDateManager gameDateManager;
 
         void Start()
         {
@@ -37,7 +36,6 @@ namespace Jain
             enemy = GetComponent<Enemy>();
             anim = GetComponent<Animator>();
             gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
-            gameDateManager = GameObject.Find("GameDateManager").GetComponent<GameDateManager>();
             position = gameManager.stage / 3;
             if (position == 1)
             {
@@ -131,10 +129,7 @@ namespace Jain
             }
             else
             {
-                if (!isDrotShot)
-                {
-                    Swing();
-                }
+                Swing();
             }
         }
 
@@ -202,14 +197,7 @@ namespace Jain
             yield return new WaitForSeconds(1.2f);
             anim.SetTrigger("DropShot");
             yield return new WaitForSeconds(0.95f);
-            if (position == 1)
-            {
-                Instantiate(pattern1, transform.position + new Vector3(1.5f, -1.2f, 0f), pattern1.transform.rotation);
-            }
-            else
-            {
-                Instantiate(pattern1, transform.position + new Vector3(1.5f, -2.6f, 0f), pattern1.transform.rotation);
-            }
+            Instantiate(pattern1, transform.position + new Vector3(1.5f, -1.2f, 0f), pattern1.transform.rotation);
             yield return new WaitForSeconds(0.5f);
             attackDelta = 4.5f;
             isDrotShot = false;
@@ -219,7 +207,7 @@ namespace Jain
         {
             //추가 작업 필요 - 공격 매커니즘 미구현
             anim.SetTrigger("Swing");
-            Instantiate(pattern2, transform.position + new Vector3(2.8f, -0.8f, 0f), pattern2.transform.rotation);
+            Instantiate(pattern2, transform.position + new Vector3(2.8f, -0.4f, 0f), pattern2.transform.rotation);
             attackDelta = 2.5f;
         }
 
@@ -246,9 +234,7 @@ namespace Jain
                 gameManager.mapList[8].SetActive(true);
             }
             gameManager.bossCheck = 0;
-            gameManager.money += 100;
-            gameDateManager.money += 100;
-            gameDateManager.SaveDate();
+            GameManager.money += 100;
             gameManager.stageTime = 0f;
             gameManager.stage += 1;
         }
