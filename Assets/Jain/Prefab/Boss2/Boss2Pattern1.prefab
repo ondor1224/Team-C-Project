@@ -283,7 +283,7 @@ GameObject:
   - component: {fileID: 9033287228015917774}
   m_Layer: 0
   m_Name: Boss2Pattern1
-  m_TagString: Boss1Pattern1
+  m_TagString: Boss1Pattern
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -320,6 +320,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 261550450cbbb344698826aec77f15e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Jain::Jain.Boss1Pattern1
+  damage: 0
 --- !u!65 &9033287228015917774
 BoxCollider:
   m_ObjectHideFlags: 0

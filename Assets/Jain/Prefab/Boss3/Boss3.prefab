@@ -250,7 +250,7 @@ GameObject:
   - component: {fileID: 3525687203817965505}
   m_Layer: 0
   m_Name: Boss3
-  m_TagString: Untagged
+  m_TagString: Boss
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -313,7 +313,7 @@ MonoBehaviour:
   position: 0
   attackDelta: 0
   pattern1: {fileID: 665578949753314288, guid: aa354474ccd8e3c4a861837bfc4df64f, type: 3}
-  pattern2: {fileID: 0}
+  pattern2: {fileID: 999495299499507397, guid: 074604fb32206a64b8bee43f25c73c4d, type: 3}
 --- !u!65 &-8863489928372290593
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -38,6 +38,8 @@ namespace Jain
         public GameObject enemyTower;
         public GameObject[] enemy;
         public GameObject[] boss;
+        public GameObject[] players;
+        public GameObject playerTower;
         public GameObject bossTimeLine;
         public GameObject mainCamera;
         public GameObject bossName;
@@ -49,6 +51,7 @@ namespace Jain
         public GameObject UI4;
         public GameObject UI5;
         public GameObject UI6;
+        public GameObject ResultsUI;
         public TMP_Text bossTitle;
 
         //특정 색깔을 리스트화
