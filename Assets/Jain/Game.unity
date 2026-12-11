@@ -562,7 +562,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 960, y: -489.86395}
+  m_AnchoredPosition: {x: 960, y: -490}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &201510755
@@ -1150,6 +1150,7 @@ MonoBehaviour:
   speed: 0
   stun: 3
   playerRadius: {fileID: 1386531124}
+  radiusCheck: 0
 --- !u!1 &466362033 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4067338360254803325, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
@@ -4056,7 +4057,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 960, y: -589.86395}
+  m_AnchoredPosition: {x: 960, y: -590}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2074239435
@@ -4291,6 +4292,70 @@ PrefabInstance:
       propertyPath: askCost_Cord2
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: playerPrefabs.Array.size
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1946350151183148353, guid: 7ff8b95c1bc18d9419f1c56b14da7936, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1946350151183148353, guid: 4ca468f5e9065e64e815192bdfead7de, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1946350151183148353, guid: 8f59e34be1b5ec14589d99fed61e3ff0, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1946350151183148353, guid: 64b91c19c6aa23b428388d8d3090a7a3, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[4]'
+      value: 
+      objectReference: {fileID: 5311691899763078204, guid: c41d6cec312e6f4408e7a8ed83c81ee7, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[5]'
+      value: 
+      objectReference: {fileID: 5311691899763078204, guid: c50a9644257b5ae45b5aca8d1d782bf1, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[6]'
+      value: 
+      objectReference: {fileID: 5311691899763078204, guid: 7e4f9ff34ad12354193b7e8e6516b8b8, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[7]'
+      value: 
+      objectReference: {fileID: 5311691899763078204, guid: b240e060a53275d409399bae0459b872, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[8]'
+      value: 
+      objectReference: {fileID: 5311691899763078204, guid: 3816afc71af709241a0af5bf5f9a7133, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[9]'
+      value: 
+      objectReference: {fileID: 5311691899763078204, guid: e8a25e961fd0a81499d5762df3197035, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[10]'
+      value: 
+      objectReference: {fileID: 5311691899763078204, guid: c90ddfa012e86bf448746f00ee75ee24, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[11]'
+      value: 
+      objectReference: {fileID: 5311691899763078204, guid: afccb2c54733ae448854c63b113b1fda, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[12]'
+      value: 
+      objectReference: {fileID: 700896247181972415, guid: 2082b6dfc7f605f43993e287067e8b78, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[13]'
+      value: 
+      objectReference: {fileID: 700896247181972415, guid: a3f51a1e86fd49a4aa08276afe3019a4, type: 3}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: 'playerPrefabs.Array.data[14]'
+      value: 
+      objectReference: {fileID: 700896247181972415, guid: e27b3963ca0d24b4cbd1cde53b737b7a, type: 3}
     - target: {fileID: 1774465186915873696, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 95.999954
@@ -4353,7 +4418,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3925844738869534731, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4796860784777741177, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: m_HorizontalAlignment

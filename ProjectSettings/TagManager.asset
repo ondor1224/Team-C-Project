@@ -11,6 +11,7 @@ TagManager:
   - Attack
   - Boss1Pattern
   - Boss3Pattern2
+  - PlayerAttack
   layers:
   - Default
   - TransparentFX

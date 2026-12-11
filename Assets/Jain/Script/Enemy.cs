@@ -77,6 +77,14 @@ namespace Jain
                 anim.SetBool("Walk", false);
                 anim.SetBool("Run", false);
             }
+            if (other.tag == "PlayerAttack")
+            {
+                Player player = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
+                Destroy(other.gameObject);
+                hp -= player.damage;
+
+                Die();
+            }
         }
 
         public void BossCancell()

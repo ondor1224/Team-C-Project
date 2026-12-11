@@ -830,6 +830,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6618985030911387693}
   - component: {fileID: 8385790054624482608}
+  - component: {fileID: 8070689359608919663}
   - component: {fileID: 2041805355765019828}
   - component: {fileID: 8587619441983135200}
   - component: {fileID: 8873930036326070796}
@@ -876,8 +877,25 @@ MonoBehaviour:
   maxHp: 85
   damage: 10
   speed: 0.6
+  stun: 3
   playerRadius: {fileID: 8641376634345357232, guid: 7d399f30dccb21b4dbd04f07050c89a4, type: 3}
   radiusCheck: 0
+--- !u!114 &8070689359608919663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5311691899763078204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e129fa151e416646b9020b4fb642c6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TMPro::PlayerAbility
+  position: 0
+  obj1: {fileID: 1563011648243343827, guid: d305c138a377dea4a8f098fdaef65ad5, type: 3}
+  obj2: {fileID: 8556589765331553179, guid: 5398613cc3b163b4b91edf86b81f3091, type: 3}
+  obj3: {fileID: 289190232637428308, guid: 7241598b99a9f8245854a515df5a5053, type: 3}
 --- !u!65 &2041805355765019828
 BoxCollider:
   m_ObjectHideFlags: 0
