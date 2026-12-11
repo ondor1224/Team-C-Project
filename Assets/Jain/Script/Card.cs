@@ -52,7 +52,7 @@ public class Card : MonoBehaviour
 
     public void Start()
     {
-        store = GameObject.Find("Shop").GetComponent<Store>();
+        store = FindObjectOfType<Store>(true);
         store.gameObject.SetActive(false);
 
         ApplyShopStats();

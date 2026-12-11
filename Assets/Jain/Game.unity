@@ -1150,6 +1150,7 @@ MonoBehaviour:
   speed: 0
   stun: 3
   playerRadius: {fileID: 1386531124}
+  Store: {fileID: 0}
   radiusCheck: 0
 --- !u!1 &466362033 stripped
 GameObject:
@@ -4283,7 +4284,7 @@ PrefabInstance:
     - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: spawnPoint
       value: 
-      objectReference: {fileID: 140213617}
+      objectReference: {fileID: 782282129}
     - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: askCost_Cord0
       value: 2
