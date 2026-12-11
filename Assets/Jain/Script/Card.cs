@@ -51,6 +51,7 @@ public class Card : MonoBehaviour
     public void Start()
     {
         store = GameObject.Find("Shop").GetComponent<Store>();
+        store.gameObject.SetActive(false);
         if (store.Upgradeleveal[2] != 0)
         {
             cost = cost * (store.Upgradeleveal[2] * 2);

@@ -3197,7 +3197,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3925844738869534731, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4796860784777741177, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: m_HorizontalAlignment
