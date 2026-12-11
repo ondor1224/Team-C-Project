@@ -13,8 +13,8 @@ public class Card : MonoBehaviour
     public int max = 3;
     public List<int> Recycling = new List<int>();
     public List<int> atmosphere = new List<int>();
-    //캐릭터 소환 딜레이
-    public GameObject DelayUI;
+    
+    
 
 
 
