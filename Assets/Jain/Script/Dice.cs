@@ -15,6 +15,8 @@ namespace Jain
         //오브젝트의 물리적인 움직임이 정지
         public bool isStopped = false;
 
+        public Dice seconDice;
+
         void Start()
         {
             rb = GetComponent<Rigidbody>();
@@ -41,6 +43,16 @@ namespace Jain
 
             Vector3 randomTorque = new Vector3(Random.Range(-torqueForce, torqueForce), Random.Range(-torqueForce, torqueForce), Random.Range(-torqueForce, torqueForce));
             rb.AddTorque(randomTorque, ForceMode.Impulse);
+
+            if (INSore.diceCount >= 2 && seconDice != null)
+            {
+                seconDice.gameObject.SetActive(true);
+                seconDice.RollDice();
+                if(seconDice.rb = null)
+                {
+                    seconDice.rb = seconDice.GetComponent<Rigidbody>();
+                }
+            }
         }
     }
 }

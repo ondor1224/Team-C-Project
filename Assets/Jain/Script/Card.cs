@@ -69,8 +69,15 @@ public class Card : MonoBehaviour
 
             AddCard();
         }
+        ApplyShopStats();
 
 
+    }
+
+    public void ApplyShopStats()
+    {
+        maxCost += INSore.saveMaxCost;
+        delta = INSore.costRegnDelte;
     }
 
     public void AddCard()

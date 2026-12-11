@@ -13,6 +13,9 @@ namespace Jain
         public Text moneyText;
         public Text stageText;
         public Text stageTimeText;
+        public TMP_Text lastmoneyText;
+        public TMP_Text laststageText;
+        
         //생성 딜레이 시간
         public float delayTime;
 
@@ -69,7 +72,9 @@ namespace Jain
             moneyText.text = $"{money.ToString("N0")}원";
             stageText.text = $"{stage}스테이지";
             stageTimeText.text = $"{stageTime.ToString("F2")}초";
-            
+            lastmoneyText.text = $"{money.ToString("N0")}원";
+            laststageText.text = $"{stage}스테이지";
+
         }
 
         void Update()

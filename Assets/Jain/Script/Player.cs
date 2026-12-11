@@ -12,6 +12,11 @@ namespace Jain
         public float maxHp;
         public float damage;
         public float speed;
+        public float stun = 3f;
+        public static bool Q = false;
+        public static bool Z = false;
+        public static bool E = false;
+        public static bool X = false;
 
         public GameObject playerRadius;
 
@@ -30,9 +35,100 @@ namespace Jain
                 hp = hp * (store.Upgradeleveal[2] * 3f);
                 maxHp = hp;
             }
+
+            ApplyShopStats();
         }
 
-        void Update()
+        public void ApplyShopStats()
+        {
+            damage += INSore.saveAttackPower;
+            maxHp += INSore.saveHp;
+            hp += INSore.saveHp;
+            speed += INSore.saveSpeed;
+        }
+
+        public static void ResetShopStats()
+        {
+            Q = false;
+            Z = false;
+            E = false;
+            X = false;
+        }
+
+        public void Skill()
+        {
+            if(Input.GetKeyDown(KeyCode.Q) && INSore.HasSkillQ && !Q)
+            {
+                Q = true;
+                SkillQ();
+            }
+            if (Input.GetKeyDown(KeyCode.Z) && INSore.HasSkillZ && !Z)
+            {
+                Z = true;
+                SkillZ();
+            }
+            if (Input.GetKeyDown(KeyCode.E) && INSore.HasSkillE && !E)
+            {
+                E = true;
+                StartCoroutine(SkillE());
+            }
+            if (Input.GetKeyDown(KeyCode.X) && INSore.HasSkillX && !X)
+            {
+                X = true;
+                SkillX();
+            }
+        }
+
+        public void SkillQ()
+        {
+            GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+            foreach (GameObject enemyObj in enemies)
+            { 
+                Destroy(enemyObj);
+            }
+        }
+        public void SkillZ()
+        {
+            Player[] allies = FindObjectsOfType<Player>();
+            foreach (Player ally in allies)
+            {
+                ally.hp = ally.maxHp;
+
+            }
+        }
+
+        public IEnumerator SkillE()
+        {
+            Enemy[] enemies = FindObjectsOfType<Enemy>();
+            float[] oldSpeed = new float[enemies.Length];
+
+            for (int i = 0; i < enemies.Length; i++)
+            {
+                oldSpeed[i] = enemies[i].speed;
+                enemies[i].speed = 0f;
+            }
+
+            yield return new WaitForSeconds(stun);
+            for (int i = 0; i < enemies.Length; i++)
+            {
+                if (enemies[i] != null)
+                {
+                    enemies[i].speed = oldSpeed[i];
+                }
+            }
+        }
+
+        public void SkillX()
+        {
+            GameManager gm = FindAnyObjectByType<GameManager>();
+            if (gm != null && gm.bossCheck != 1)
+            {
+                gm.stageTime += 10f;
+            }
+        }
+
+
+        public  void Update()
         {
             Move();
         }
