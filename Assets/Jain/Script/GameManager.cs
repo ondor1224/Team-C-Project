@@ -114,16 +114,10 @@ namespace Jain
                 }
             }
             UpdateAllUI();
-            Cheat();
+            
         }
 
-        void Cheat()
-        {
-            if (Input.GetKeyDown("K"))
-            {
-                stageTime = 30f;
-            }
-        }
+ 
 
         IEnumerator EnemySpawn()
         {

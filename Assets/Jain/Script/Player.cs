@@ -19,6 +19,8 @@ namespace Jain
         public static bool X = false;
 
         public GameObject playerRadius;
+        public GameObject Store;
+
 
         //컴포넌트
         Store store;
@@ -30,7 +32,7 @@ namespace Jain
         void Start()
         {
             anim = GetComponent<Animator>();
-            store = GameObject.Find("Shop").GetComponent<Store>();
+            store = FindObjectOfType<Store>(true);
             if (store.Upgradeleveal[1] != 0)
             {
                 damage = damage * (store.Upgradeleveal[1] * 1.5f);
@@ -146,7 +148,7 @@ namespace Jain
             //적을 이동시킴
             Vector3 moveVec = new Vector3(-1f, 0f, 0f) * speed * Time.deltaTime;
             transform.position += moveVec;
-            anim.SetBool("Walk", moveVec != Vector3.zero);
+            
         }
 
         private void OnTriggerEnter(Collider other)

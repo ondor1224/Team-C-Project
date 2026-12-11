@@ -562,7 +562,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 960, y: -490}
+  m_AnchoredPosition: {x: 960, y: -489.86395}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &201510755
@@ -2200,7 +2200,7 @@ GameObject:
   - component: {fileID: 1000316756}
   - component: {fileID: 1000316755}
   m_Layer: 5
-  m_Name: Text (TMP) (3)
+  m_Name: 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3367,8 +3367,8 @@ MonoBehaviour:
   moneyText: {fileID: 1401924081}
   stageText: {fileID: 642821326}
   stageTimeText: {fileID: 1451390590}
-  lastmoneyText: {fileID: 0}
-  laststageText: {fileID: 0}
+  lastmoneyText: {fileID: 1000316755}
+  laststageText: {fileID: 1864109028}
   delayTime: 1.5
   enemyCount: 10
   stage: 1
@@ -3892,7 +3892,7 @@ GameObject:
   - component: {fileID: 1864109029}
   - component: {fileID: 1864109028}
   m_Layer: 5
-  m_Name: Text (TMP) (2)
+  m_Name: 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4057,7 +4057,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 960, y: -590}
+  m_AnchoredPosition: {x: 960, y: -589.86395}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2074239435
@@ -4281,6 +4281,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: spawnPoint
+      value: 
+      objectReference: {fileID: 140213617}
+    - target: {fileID: 1439489878958956914, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: askCost_Cord0
       value: 2
       objectReference: {fileID: 0}
@@ -4418,7 +4422,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3925844738869534731, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4796860784777741177, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: m_HorizontalAlignment
