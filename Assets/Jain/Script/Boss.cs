@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
@@ -19,10 +20,14 @@ namespace Jain
         bool isDrotShot;
         bool isHeal;
         bool isAttack;
+        bool isSummon;
 
         //공격 패턴
         public GameObject pattern1;
         public GameObject pattern2;
+
+        //소환 대상
+        public List<GameObject> miniBossList = new List<GameObject>();
 
         //컴포넌트
         Enemy enemy;
@@ -188,7 +193,10 @@ namespace Jain
 
         void FinalBossAttack()
         {
-
+            if (!isSummon)
+            {
+                StartCoroutine("Summon");
+            }
         }
 
         IEnumerator Heal()
@@ -248,6 +256,19 @@ namespace Jain
             anim.SetTrigger("Swing");
             Instantiate(pattern2, transform.position + new Vector3(2.8f, -1.2f, 0f), pattern2.transform.rotation);
             attackDelta = 2.5f;
+        }
+        
+        IEnumerator Summon()
+        {
+            isSummon = true;
+            anim.SetTrigger("Summon");
+            yield return new WaitForSeconds(0.5f);
+            GameObject miniBoss = miniBossList[Random.Range(0, 4)];
+            Enemy miniBossStatus = miniBoss.GetComponent<Enemy>();
+            miniBossStatus.hp = 1;
+            Instantiate(miniBoss, transform.position + new Vector3(-2f, 0f, 0f), transform.rotation);
+            attackDelta = 5.0f;
+            isSummon = false;
         }
 
         private void OnDestroy()

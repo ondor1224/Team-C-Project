@@ -22,9 +22,14 @@ namespace Jain
 
         //컴포넌트
         Store store;
+        Animator anim;
+
+        //적의 범위에 들어왔나?
+        public bool radiusCheck;
 
         void Start()
         {
+            anim = GetComponent<Animator>();
             store = GameObject.Find("Shop").GetComponent<Store>();
             if (store.Upgradeleveal[1] != 0)
             {
@@ -130,7 +135,10 @@ namespace Jain
 
         public  void Update()
         {
-            Move();
+            if (!radiusCheck)
+            {
+                Move();
+            }
         }
 
         void Move()
@@ -138,6 +146,7 @@ namespace Jain
             //적을 이동시킴
             Vector3 moveVec = new Vector3(-1f, 0f, 0f) * speed * Time.deltaTime;
             transform.position += moveVec;
+            anim.SetBool("Walk", moveVec != Vector3.zero);
         }
 
         private void OnTriggerEnter(Collider other)
@@ -146,6 +155,13 @@ namespace Jain
             {
                 Debug.Log("EnemyTower에 닿아 소멸함");
                 Destroy(gameObject);
+            }
+            if (other.name == "EnemyRadius")
+            {
+                Debug.Log("적의 범위 안에 들어왔음");
+                CancelInvoke("Move");
+                radiusCheck = true;
+                anim.SetBool("Walk", false);
             }
             if (other.tag == "Bullet")
             {
@@ -201,7 +217,7 @@ namespace Jain
                     Destroy(gameObject);
                     Destroy(playerRadius);
                     enemy.radiusCheck = false;
-                    Debug.Log("임시 플레이어가 삭제됨!");
+                    Debug.Log("플레이어가 삭제됨!");
                 }
             }
         }
