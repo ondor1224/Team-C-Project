@@ -109,6 +109,15 @@ namespace Jain
                 }
             }
             UpdateAllUI();
+            Cheat();
+        }
+
+        void Cheat()
+        {
+            if (Input.GetKeyDown("K"))
+            {
+                stageTime = 30f;
+            }
         }
 
         IEnumerator EnemySpawn()
@@ -118,7 +127,7 @@ namespace Jain
                 //보스 스테이지를 제외한 모든 스테이지에서 몹의 갯수가 정해진 갯수보다 작을때 실행
                 if (enemyList.Count < enemyCount && stage % 3 != 0)
                 {
-                    GameObject enemyMob = enemy[Random.Range(0, enemy.Length)];
+                    GameObject enemyMob = enemy[stage / 3];
                     enemyList.Add(Instantiate(enemyMob, enemyTower.transform.position + new Vector3(2.6f, -2f, 0f), enemyMob.transform.rotation));
                     yield return new WaitForSeconds(delayTime);
                 }

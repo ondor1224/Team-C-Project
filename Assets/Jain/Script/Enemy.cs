@@ -1,3 +1,5 @@
+using UnityEditor.Networking.PlayerConnection;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace Jain
@@ -25,11 +27,16 @@ namespace Jain
         //컴포넌트
         Animator anim;
         EnemyAbility enemyAbility;
+        PlayerTower playerTower;
+
+        //오브젝트
+        public GameObject enemyRadius;
 
         void Start()
         {
             anim = GetComponent<Animator>();
             enemyAbility = GetComponent<EnemyAbility>();
+            playerTower = GameObject.Find("PlayerTower").GetComponent<PlayerTower>();
         }
 
         void Update()
@@ -45,21 +52,7 @@ namespace Jain
             //적을 이동시킴
             Vector3 moveVec = new Vector3(1f, 0f, 0f) * speed * Time.deltaTime;
             transform.position += moveVec;
-            if (enemyAbility == null)
-            {
-                anim.SetBool("Walk", moveVec != Vector3.zero);
-            }
-            else
-            {
-                if (enemyAbility.position == 3)
-                {
-                    anim.SetBool("Walk", moveVec != Vector3.zero);
-                }
-                else
-                {
-                    anim.SetBool("Run", moveVec != Vector3.zero);
-                }
-            }
+            anim.SetBool("Walk", moveVec != Vector3.zero);
         }
 
         private void OnTriggerEnter(Collider other)
@@ -67,8 +60,13 @@ namespace Jain
             //닿은 오브젝트의 태그가 PlayerTower인지 검사함
             if (other.tag == "PlayerTower")
             {
-                Debug.Log("PlayerTower가 데미지를 입음");
+                playerTower.hp -= 1f;
                 Destroy(gameObject);
+
+                if (playerTower.hp < 1f)
+                {
+                    Destroy(other.gameObject);
+                }
             }
             //플레이어의 범위 안에 들어온 적들의 움직임을 정지함
             if  (other.name == "PlayerRadius")
@@ -85,6 +83,24 @@ namespace Jain
         {
             CancelInvoke("Move");
             Invoke("Move", 2.5f);
+        }
+
+        void Die()
+        {
+            GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
+
+            foreach (GameObject obj in players)
+            {
+                Player player = obj.GetComponent<Player>();
+
+                if (hp < 1f)
+                {
+                    Destroy(gameObject);
+                    Destroy(enemyRadius);
+                    player.radiusCheck = false;
+                    Debug.Log("임시 플레이어가 삭제됨!");
+                }
+            }
         }
     }
 }

@@ -43,25 +43,33 @@ namespace Jain
             {
                 if (position == 1)
                 {
-                    enemy.damage = 1.2f;
-                    enemy.speed = 1.2f;
+                    enemy.damage = 1.2f * (gameManager.stage / 3 >= 1f ? gameManager.stage / 3 : 1);
+                    enemy.speed = 1.2f * (gameManager.stage / 3 >= 1f ? gameManager.stage / 3 : 1);
+                    enemy.hp = 50f * (gameManager.stage / 3 >= 1f ? gameManager.stage / 3 : 1);
+                    enemy.maxHp = enemy.hp;
                 }
                 else if (position == 2)
                 {
-                    enemy.damage = 3f;
-                    enemy.speed = 1.2f;
+                    enemy.damage = 3f * (gameManager.stage / 3 >= 1f ? gameManager.stage / 3 : 1);
+                    enemy.speed = 1.2f * (gameManager.stage / 3 >= 1f ? gameManager.stage / 3 : 1);
+                    enemy.hp = 100f * (gameManager.stage / 3 >= 1f ? gameManager.stage / 3 : 1);
+                    enemy.maxHp = enemy.hp;
                 }
                 else if (position == 3)
                 {
-                    enemy.damage = 3.8f;
-                    enemy.speed = 0.5f;
+                    enemy.damage = 3.8f * (gameManager.stage / 3 >= 1f ? gameManager.stage / 3 : 1);
+                    enemy.speed = 0.5f * (gameManager.stage / 3 >= 1f ? gameManager.stage / 3 : 1);
+                    enemy.hp = 75f * (gameManager.stage / 3 >= 1f ? gameManager.stage / 3 : 1);
+                    enemy.maxHp = enemy.hp;
                 }
             }
             else
             {
                 position = 4;
-                enemy.damage = 6.5f;
-                enemy.speed = 2.3f;
+                enemy.damage = 6.5f * (gameManager.stage / 3 >= 1f ? gameManager.stage / 3 : 1);
+                enemy.speed = 2.3f * (gameManager.stage / 3 >= 1f ? gameManager.stage / 3 : 1);
+                enemy.hp = 125f * (gameManager.stage / 3 >= 1f ? gameManager.stage / 3 : 1);
+                enemy.maxHp = enemy.hp;
             }
         }
 
@@ -103,7 +111,7 @@ namespace Jain
                     GameObject bulletMob = Instantiate(bullet, transform.position + new Vector3(0f, 0.5f, 0f), transform.rotation);
                     Bullet bulletScript = bulletMob.GetComponent<Bullet>();
                     bulletScript.damage = enemy.damage;
-                    anim.SetTrigger("Attack");
+                    anim.SetTrigger("Swing");
                     attackDelta = 0.75f;
                 }
             }
