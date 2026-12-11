@@ -38,11 +38,20 @@ namespace Jain
         public GameObject enemyTower;
         public GameObject[] enemy;
         public GameObject[] boss;
+        public GameObject[] players;
+        public GameObject playerTower;
         public GameObject bossTimeLine;
         public GameObject mainCamera;
         public GameObject bossName;
         public GameObject card;
         public GameObject rawImage;
+        public GameObject UI1;
+        public GameObject UI2;
+        public GameObject UI3;
+        public GameObject UI4;
+        public GameObject UI5;
+        public GameObject UI6;
+        public GameObject ResultsUI;
         public TMP_Text bossTitle;
 
         //특정 색깔을 리스트화
@@ -145,8 +154,14 @@ namespace Jain
                         mapList[9].SetActive(true);
                     }
                     Enemy bossEnemy = bossMob.GetComponent<Enemy>();
-                    card.SetActive(false);
+                    card.SetActive(false); 
                     rawImage.SetActive(false);
+                    UI1.SetActive(false);
+                    UI2.SetActive(false);
+                    UI3.SetActive(false);
+                    UI4.SetActive(false);
+                    UI5.SetActive(false);
+                    UI6.SetActive(false);
                     bossTimeLine.SetActive(true);
                     Instantiate(bossMob, enemyTower.transform.position + new Vector3(2.6f, 0f, 0f), bossMob.transform.rotation);
                     bossEnemy.BossCancell();
@@ -182,6 +197,12 @@ namespace Jain
                     bossTimeLine.SetActive(false);
                     card.SetActive(true);
                     rawImage.SetActive(true);
+                    UI1.SetActive(true);
+                    UI2.SetActive(true);
+                    UI3.SetActive(true);
+                    UI4.SetActive(true);
+                    UI5.SetActive(true);
+                    UI6.SetActive(true);
                     bossName.SetActive(false);
                     mainCamera.transform.position = new Vector3(0f, 13.37f, 8.35f);
                     mainCamera.transform.rotation = Quaternion.Euler(new Vector3(50f, 180f, 0f));

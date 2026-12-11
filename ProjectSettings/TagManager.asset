@@ -10,6 +10,7 @@ TagManager:
   - Bullet
   - Attack
   - Boss1Pattern
+  - Boss3Pattern2
   layers:
   - Default
   - TransparentFX

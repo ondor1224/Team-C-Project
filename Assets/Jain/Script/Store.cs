@@ -5,6 +5,10 @@ using log4net.Appender;
 
 public class Store : MonoBehaviour
 {
+    //Upgradeleveal[0] = 최대 코스트 강화
+    //Upgradeleveal[1] = 공격력 강화
+    //Upgradeleveal[2] = 체력 강화
+
     public enum menu
     {
         MaxCostUpgrade,

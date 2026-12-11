@@ -36,6 +36,7 @@ public class Card : MonoBehaviour
 
     //컴포넌트
     Dice dice;
+    Store store;
 
     //오브젝트
     public Text costUI;
@@ -49,6 +50,11 @@ public class Card : MonoBehaviour
     }
     public void Start()
     {
+        store = GameObject.Find("Shop").GetComponent<Store>();
+        if (store.Upgradeleveal[2] != 0)
+        {
+            cost = cost * (store.Upgradeleveal[2] * 2);
+        }
         costSlider.maxValue = maxCost;
         costSlider.value = cost;
         costUI.text = $"{cost}/{maxCost}";
@@ -99,7 +105,7 @@ public class Card : MonoBehaviour
         costSlider.value = cost;
         costUI.text = $"{cost}/{maxCost}";
         deltaMin();
-        if (cost <= 10)
+        if (cost < 10)
         {
             if (delta <= 0f)
             {

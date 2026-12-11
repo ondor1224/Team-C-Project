@@ -129,7 +129,10 @@ namespace Jain
             }
             else
             {
-                Swing();
+                if (!isDrotShot)
+                {
+                    Swing();
+                }
             }
         }
 
@@ -138,23 +141,49 @@ namespace Jain
             pattern = Random.Range(0, 2);
             if (pattern == 0)
             {
-                if (!isHeal)
+                if (!isAttack)
                 {
-                    StartCoroutine("Heal");
+                    if (!isHeal)
+                    {
+                        StartCoroutine("Heal");
+                    }
                 }
             }
             else
             {
-                if (!isAttack)
+                if (!isHeal)
                 {
-                    StartCoroutine("Attack");
+                    if (!isAttack)
+                    {
+                        StartCoroutine("Attack");
+                    }
                 }
             }
         }
 
         void Boss4Attack()
         {
-
+            pattern = Random.Range(0, 2);
+            if (pattern == 0)
+            {
+                if (!isHeal)
+                {
+                    if (!isDrotShot)
+                    {
+                        StartCoroutine("DropShot");
+                    }
+                }
+            }
+            else
+            {
+                if (!isDrotShot)
+                {
+                    if (!isHeal)
+                    {
+                        StartCoroutine("Heal");
+                    }
+                }
+            }
         }
 
         void FinalBossAttack()
@@ -165,14 +194,26 @@ namespace Jain
         IEnumerator Heal()
         {
             isHeal = true;
+            float heal;
+            if (position == 1)
+            {
+                heal = 50f;
+            }
+            else
+            {
+                heal = 75f;
+            }
             anim.SetTrigger("Heal");
             if (enemy.hp / enemy.maxHp < 1f)
             {
-                if (enemy.hp > enemy.maxHp - 50f) enemy.hp += enemy.hp - (enemy.maxHp - 50f);
-                else enemy.hp += 50f;
+                if (enemy.hp > enemy.maxHp - heal) enemy.hp += enemy.hp - (enemy.maxHp - heal);
+                else enemy.hp += heal;
             }
             yield return new WaitForSeconds(0.5f);
-            Instantiate(pattern1, transform.position + new Vector3(2.3f, 0f, -0.1f), pattern1.transform.rotation);
+            if (position == 1)
+            {
+                Instantiate(pattern1, transform.position + new Vector3(1.5f, 0f, -0.3f), pattern1.transform.rotation);
+            }
             attackDelta = 5f;
             isHeal = false;
         }
@@ -190,7 +231,6 @@ namespace Jain
 
         IEnumerator DropShot()
         {
-            //추가 작업 필요 - 공격 매커니즘 미구현
             isDrotShot = true;
             float jumpPower = 10f;
             rb.AddForce(Vector3.up * jumpPower, ForceMode.Impulse);
@@ -205,9 +245,8 @@ namespace Jain
 
         void Swing()
         {
-            //추가 작업 필요 - 공격 매커니즘 미구현
             anim.SetTrigger("Swing");
-            Instantiate(pattern2, transform.position + new Vector3(2.8f, -0.4f, 0f), pattern2.transform.rotation);
+            Instantiate(pattern2, transform.position + new Vector3(2.8f, -1.2f, 0f), pattern2.transform.rotation);
             attackDelta = 2.5f;
         }
 
@@ -237,6 +276,11 @@ namespace Jain
             GameManager.money += 100;
             gameManager.stageTime = 0f;
             gameManager.stage += 1;
+            if (position == 5)
+            {
+                gameManager.ResultsUI.SetActive(true);
+                Time.timeScale = 0f;
+            }
         }
     }
 }
