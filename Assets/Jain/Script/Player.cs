@@ -10,7 +10,7 @@ namespace Jain
     {
         public float hp;
         public float maxHp;
-        public int damage;
+        public float damage;
         public float speed;
 
         public GameObject playerRadius;
@@ -21,13 +21,13 @@ namespace Jain
         void Start()
         {
             store = GameObject.Find("Shop").GetComponent<Store>();
-            if (store.Upgradeleveal[1] != -1)
+            if (store.Upgradeleveal[1] != 0)
             {
-                damage = damage * (store.Upgradeleveal[1] + 2);
+                damage = damage * (store.Upgradeleveal[1] * 1.5f);
             }
-            if (store.Upgradeleveal[2] != -1)
+            if (store.Upgradeleveal[2] != 0)
             {
-                hp = hp * (store.Upgradeleveal[2] + 2);
+                hp = hp * (store.Upgradeleveal[2] * 3f);
                 maxHp = hp;
             }
         }

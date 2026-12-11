@@ -931,6 +931,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Jain::Jain.DemoPlayer
   hp: 10
+  maxHp: 0
+  damage: 0
   speed: 0
   playerRadius: {fileID: 1386531124}
 --- !u!1 &466362033 stripped
@@ -2487,7 +2489,7 @@ MonoBehaviour:
   stageTimeText: {fileID: 1451390590}
   delayTime: 1.5
   enemyCount: 10
-  stage: 12
+  stage: 1
   stageTime: 0
   bossCheck: 0
   shop: {fileID: 935312082}
@@ -3417,7 +3419,15 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6921784315005512950, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6934080100281697746, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6996584509608264531, guid: edc02b20a2276e44d8e2e48bb647bad1, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
