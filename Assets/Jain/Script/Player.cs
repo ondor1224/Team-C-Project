@@ -163,7 +163,7 @@ namespace Jain
                 Debug.Log("적의 범위 안에 들어왔음");
                 CancelInvoke("Move");
                 radiusCheck = true;
-                anim.SetBool("Walk", false);
+                
             }
             if (other.tag == "Bullet")
             {
